@@ -13,5 +13,17 @@ Often in a layered architecture there are some classes that implement a special 
 
 # What is the need of stereotype check?
 
+## Fast fedback
+The developer should get a fast feedback while implementing a new feature, if his code conforms to the architecture. 
+* Many other tools check the code after the implementation is done. The check is done only by the build server (e.g. triggered by jenkins). Therefore the developer has to push the code to the project repository. 
+* Many other tools that have an integration to an IDE, must be executed explicitly or have a long execution time.
+
+As a checkstyle plugin the stereotype check is executed during the compilation of the code in the IDE. So the developer gets fast feedback.
+
+## Many equal structured modules
+In an application that have many modules with the same layer structure, there should be one central definition of the layers and not a copy of the definition in each modules.
+* Many other tools have the possibility to define a layered architecture, some of them with great graphical interfaces. But many of them have the problem that you can only define the layers for one module. For a second module you have to copy the layer definition and change e.g. the package names of the module.
+
+With stereotype check you can have one central configuration file for all modules. If there is the need to adapt the configuration module-specific, the module can define an override configuration file.
 
 # [Configuration Guide](Configuration Guide)
