@@ -18,6 +18,7 @@ The file-property references an additional configuration file containing the def
         ...
     </module>
 # checkstyle-stereotype.xml
-The checkstyle-stereotype
+The checkstyle-stereotype.xml is the central configuration file. If you have many modules that should to follow this configuration, version this file in e central repository and distribute it to the mdoules by your build tool.
+The content of this file can be validated against an [XSD-Schema](../blob/master/stereotype.check.plugin/src/main/resources/checkstyle-stereotype.xsd)
 
 # checkstyle-stereotype-override.xml
