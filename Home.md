@@ -11,4 +11,7 @@ Often in a layered architecture there are some classes that implement a special 
 
 **The stereotype check checks if a class conforms to a configured stereotype and checks if the class has a dependency to a layer that is not allowed.**
 
+# What is the need of stereotype check?
+
+
 # [Configuration Guide](Configuration Guide)
