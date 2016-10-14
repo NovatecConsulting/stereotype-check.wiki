@@ -1,7 +1,7 @@
 # Checkstyle configuration
 Add the module StereotypeCheck as shown below to your checkstyle configuration file.
 
-We suggest to set the severity of the check from warning to error,after your have refactored your code to have no problems from this check. This helps to get fast feedback, because most build tools/IDEs break on errors by default.
+We suggest to set the severity of the check from warning to error, after the code shows no problems from this check. This helps to get fast feedback, because most build tools/IDEs break on errors by default.
 
 The file-property references an additional configuration file containing the definitions of the stereotypes and its dependencies. In the exmaple below this file is in the same directory as the checkstyle configuration file.
 
@@ -18,7 +18,98 @@ The file-property references an additional configuration file containing the def
         ...
     </module>
 # checkstyle-stereotype.xml
-The checkstyle-stereotype.xml is the central configuration file. If you have many modules that should to follow this configuration, version this file in e central repository and distribute it to the mdoules by your build tool.
+The checkstyle-stereotype.xml is the central configuration file. If there are many modules that should to follow this configuration, version this file in e central repository and distribute it to the mdoules by your build tool.
 The content of this file can be validated against an [XSD-Schema](../blob/master/stereotype.check.plugin/src/main/resources/checkstyle-stereotype.xsd).
 
+A complete example can be found [here](../blob/master/stereotype.check.plugin/src/test/resources/stereotype.xml)
+### applicationpackage 
+    <applicationpackage name="info.novatec.architecture.check.testclasses"/>
+All classes of all packages that start with one of these applicationpackage are checked. All dependencies to classes that do not start with one of this names are ignored by the check. 
+E.g. A class info.novatec.architecture.check.testclasses.app1.TestPs has two imports 
+* org.apache.commons.lang3.StringUtils (ignored)
+* info.novatec.architecture.check.testclasses.app2.TestController (checked)
+
+Multiple applicationpackage can be defined. There must be one applicationpackage.
+
+### excludedclasses
+    <excludedclasses regexp=".*UnitTest"/>
+    <excludedclasses regexp=".*IntTest"/>
+Sometimes there are classes in an applicationpackage that should not be checked. e.g. all Unit-Tests and Integration-Tests. Therefore one or more regular expression can be defined. If a class matches one of these regular expression it is excluded. The excludedclasses tag is optional.
+
+### dependency
+    <dependency from="util" to="util" />
+    <dependency from="util" to="dto" />
+The dependency tag is used to allow that a stereotype has a dependency (an import or a full-qualified-class-reference) to a class of another stereotype. In the exmaple above a utility class can have a dependency to another utility class and to a data transfer object. 
+
+All dependencies that are not configured are implcitly not allowed. By default a stereotype can not have a dependency to a class of its own stereotype. This dependency must be specified explicitly. 
+
+The values of the "from" and "to" attribute references the "id" attribute of a stereotype tag described below.
+
+### stereotype
+    <stereotype id="util">
+        <postfix name="Util" condition="sufficient" />
+        <package name=".*" condition="necessary" />
+        <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util" ondition="necessary" />
+    </stereotype>
+Each stereotype has an id that can be referenced by the dependency tag. A stereotype can be defined by one or more of the follwing conditions
+
+#### postfix 
+    <postfix name="Util" condition="sufficient" />
+If a postfix is defined, a class of this stereotype must end with this postfix. E.g. DateUtil but not DateUtility
+
+#### package
+    <package name="^([a-z]+[a-z0-9\.]*)\.data\.dto(\.[a-z][a-z0-9]*)*$" condition="necessary"/>
+The checked class must be in a package that starts with one of the applicationpackages and matches the regular expression. In the example above somewhere in the package name must be a "data.dto" and all other signs before and after "data.dto" are restricted to specific chars. 
+info.novatec.architecture.check.testclasses.app1.data.dto.test is a valid package name for a dto.
+
+#### interface
+    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util1" condition="necessary" />
+    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util2" condition="necessary" />
+The class must implement all of the defined interfaces. Because checkstyle is a source parser the interface must be part of the implements statement of the checked classes. Indirect implementation of a interface by its superclass or another interface leads to an error.
+
+#### annotation
+    <annotation name="javax.ejb.Singleton" condition="necessary"/>
+    <annotation name="javax.ejb.LocalBean" condition="necessary"/>
+The class must be annotated with all of the defined annotations. Annotations of superclasses/interfaces are ignored.
+    <annotation condition="necessary">
+        <annotationname name="info.novatec.architecture.check.testclasses.core.fwk.common.bl.bf.BusinessFunctionStereotype"/>
+        <annotationname name="javax.ejb.LocalBean"/>
+    </annotation>
+The class must be annotated with one of the given annotations either BusinessFunctionStereotype or LocalBean.
+
+#### baseclass
+    <baseclass name="info.novatec.architecture.check.testclasses.core.fwk.api.data.dto.Pojo" condition="necessary"/>
+The class must extend directly from the defined class. Because checkstyle is a source parser indirect extension does not work. It only works if a postfix with the sufficient condition is also defined for a stereotype and the direct superclass has the same postfix. When checking the superclass, this superclass must extends the baseclass.
+* APojo extends BPojo extends Pojo all checks are ok
+* APojo extends B extends Pojo fails for APojo
+To solve this the following syntax can be used
+    <baseclass condition="necessary">
+        <baseclassname name="...Pojo"/>
+        <baseclassname name="...B"/>
+    </baseclass>
+So the class must either extend from Pojo or from B.
+
+#### condition attribute
+Each of the above tags of a stereotype must have a condition, which can be sufficient or necessary.
+* sufficient - a sufficient condition determines if a class belongs to a stereotype. e.g. if a sufficient postfix Util is defined and a class has this postfix, the class belongs to the stereotype. If a class belongs to a stereotype all other conditions must be satisfied. There must be at minimum one sufficient condition for a stereotype, and one of them must be postfix or package.
+* necessary - a necessary condition does not determine if a class belongs to a stereotype. But if a class belongs to a stereotype all necessary conditions must be true.
+
+e.g. 
+    <stereotype id="util">
+        <postfix name="Util" condition="sufficient" />
+        <package name=".*" condition="necessary" />
+        <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util" ondition="necessary" />
+    </stereotype>
+This class is a util stereotype.
+
+    package info.novatec.architecture.check.testclasses.app1;
+    public class DateUtil implements info.novatec.architecture.check.testclasses.core.fwk.common.util.Util{}
+
+This class is not a util stereotype.
+
+    package info.novatec.architecture.check.testclasses.app1;
+    public class DateUtility implements info.novatec.architecture.check.testclasses.core.fwk.common.util.Util{}
+
 # checkstyle-stereotype-override.xml
+
+TODO
