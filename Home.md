@@ -13,7 +13,7 @@ Often in a layered architecture there are some classes that implement a special 
 
 # What is the need of stereotype check?
 
-## Fast fedback
+## Fast feedback
 The developer should get a fast feedback while implementing a new feature, if his code conforms to the architecture. 
 * Many other tools check the code after the implementation is done. The check is done only by the build server (e.g. triggered by jenkins). Therefore the developer has to push the code to the project repository. 
 * Many other tools that have an integration to an IDE, must be executed explicitly or have a long execution time.
