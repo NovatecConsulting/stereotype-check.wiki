@@ -1,1 +1,3 @@
-# Configuration Guide
+# checkstyle-stereotype.xml
+
+# checkstyle-stereotype-override.xml
