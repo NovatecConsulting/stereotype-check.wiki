@@ -147,6 +147,7 @@ In this case a dependency from a view to another view is not allowed in the modu
 For each condition of a stereotype that can be overriden in the module file, the condition in the central file must have the allowedoverride="true" attribute. Then the module file can have a stereotype definition containing the overridable conditions.
 
 **central file**
+
     <stereotype id="view">
         <postfix name="View" condition="sufficient"/>
         <annotation condition="sufficient" allowoverride="true">
@@ -157,9 +158,11 @@ For each condition of a stereotype that can be overriden in the module file, the
     </stereotype>
 
 **module file**
+
     <stereotype id="view">
         <annotation condition="sufficient">
             <annotationname name="info.novatec.architecture.check.testclasses.app1.main.ul.App1TypedViewStereotype" />
         </annotation>
     </stereotype>
+
 In this case the annotation of the stereotype view can be overriden by the module file.
