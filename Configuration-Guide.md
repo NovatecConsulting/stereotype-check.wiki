@@ -129,5 +129,37 @@ The following tags can have the optional allowoverride tag, which is by default 
 * interfacename
 
 # checkstyle-stereotype-override.xml
+Sometimes it is necessary to change the stereotypes and dependencies for a specific module of the software. 
+E.g.
+* An stereotype must implement a different interface than that defined by the central configuration file check-style-stereotype.xml.
+* For a stereotype is no postfix defined and but the classes of this stereotype have a deep inheritance hierarchy. In this case each class from which another class is extended have to be put in check-style-stereotype.xml.
 
-TODO
+To avoid changing the central configuration file every time or defining module specific confitions, some of the conditions can be marked in the central configuration file with allowedoverride="true". Then a module specfic file can be defined: checkstyle-stereotype-override.xml (same name as the central file with "-override"-suffix). This file can be validated against another [XSD-Schema](../blob/master/stereotype.check.plugin/src/main/resources/checkstyle-stereotype-override.xsd). A complete example can be found [central](../blob/master/stereotype.check.plugin/src/test/resources/stereotype-allowoverride.xml) [module](../blob/master/stereotype.check.plugin/src/test/resources/stereotype-allowoverride-override.xml) 
+
+#### dependency
+A dependency that is allowed in the central file can be disallowed in the module file. A dependency that is not allowed in the central file can not be allowed in the module file. If this would be allowed the module can override the architecture implicitly defined be the central file. But with the possibility to disallow a dependency the module can be more strict from an architectural view.
+
+    <dependency from="view" to="view" allowed="false"/>
+
+In this case a dependency from a view to another view is not allowed in the module, while it was allowed in the central file.
+
+#### stereotype
+For each condition of a stereotype that can be overriden in the module file, the condition in the central file must have the allowedoverride="true" attribute. Then the module file can have a stereotype definition containing the overridable conditions.
+
+**central file**
+    <stereotype id="view">
+        <postfix name="View" condition="sufficient"/>
+        <annotation condition="sufficient" allowoverride="true">
+            <annotationname name="info.novatec.architecture.check.testclasses.core.fwk.common.ul.ViewStereotype"/> 
+        </annotation>
+        <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.ul.View" condition="sufficient"/>
+        <package name="^([a-z]+[a-z0-9\.]*)\.main(\.[a-z][a-z0-9]*)*\.ul\.wt(\.[a-z][a-z0-9]*)*$" condition="necessary"/>
+    </stereotype>
+
+**module file**
+    <stereotype id="view">
+        <annotation condition="sufficient">
+            <annotationname name="info.novatec.architecture.check.testclasses.app1.main.ul.App1TypedViewStereotype" />
+        </annotation>
+    </stereotype>
+In this case the annotation of the stereotype view can be overriden by the module file.
