@@ -120,7 +120,7 @@ So the class must either extend from Pojo or from B.
 The class must implement all of the defined interfaces. Because checkstyle is a source parser the interface must be part of the implements statement of the checked classes. Indirect implementation of a interface by its superclass or another interface leads to an error.
 
 #### allowoverride
-The following tags can have the optional allowoverride tag, which is by default false. Setting this to true allowd a module to override this definition of the stereotype. The mechanism is described in the section [checkstyle-stereotype-override.xml](# checkstyle-stereotype-override.xml)
+The following tags can have the optional allowoverride tag, which is by default false. Setting this to true allowd a module to override this definition of the stereotype. The mechanism is described in the section [checkstyle-stereotype-override.xml](#checkstyle-stereotype-override.xml)
 * annotation
 * annotationname
 * baseclass
