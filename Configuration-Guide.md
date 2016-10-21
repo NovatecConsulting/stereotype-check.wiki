@@ -18,7 +18,7 @@ The file-property references an additional configuration file containing the def
         ...
     </module>
 # checkstyle-stereotype.xml
-The checkstyle-stereotype.xml is the central configuration file. If there are many modules that should to follow this configuration, version this file in e central repository and distribute it to the mdoules by your build tool.
+The checkstyle-stereotype.xml is the central configuration file. If there are many modules that should to follow this configuration, version this file in a central repository and distribute it to the modules by your build tool.
 The content of this file can be validated against an [XSD-Schema](../blob/master/stereotype.check.plugin/src/main/resources/checkstyle-stereotype.xsd).
 
 A complete example can be found [here](../blob/master/stereotype.check.plugin/src/test/resources/stereotype.xml)
@@ -43,6 +43,8 @@ The dependency tag is used to allow that a stereotype has a dependency (an impor
 
 All dependencies that are not configured are implcitly not allowed. By default a stereotype can not have a dependency to a class of its own stereotype. This dependency must be specified explicitly. 
 
+There are no circular dependecies allowed. This is verified by the checker, when reading this file.
+
 The values of the "from" and "to" attribute references the "id" attribute of a stereotype tag described below.
 
 ### stereotype
@@ -51,7 +53,35 @@ The values of the "from" and "to" attribute references the "id" attribute of a s
         <package name=".*" condition="necessary" />
         <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util" ondition="necessary" />
     </stereotype>
-Each stereotype has an id that can be referenced by the dependency tag. A stereotype can be defined by one or more of the follwing conditions
+
+Each stereotype has an id that can be referenced by the dependency tag. A stereotype is defined by one or more of the follwing conditions
+* postfix
+* package
+* annotation
+* baseclass
+* interface
+
+#### condition attribute
+Each of the above tags of a stereotype must have a condition-attribute, which can be sufficient or necessary.
+* sufficient - a sufficient condition determines if a class belongs to a stereotype. e.g. if a sufficient postfix Util is defined and a class has this postfix, the class belongs to the stereotype. If a class belongs to a stereotype all other conditions must be satisfied. There must be at minimum one sufficient condition for a stereotype, and one of them must be postfix or package.
+* necessary - a necessary condition does not determine if a class belongs to a stereotype. But if a class belongs to a stereotype all necessary (and sufficient) conditions must be true.
+
+e.g. 
+    <stereotype id="util">
+        <postfix name="Util" condition="sufficient" />
+        <package name=".*" condition="necessary" />
+        <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util" ondition="necessary" />
+    </stereotype>
+This class is a util stereotype.
+
+    package info.novatec.architecture.check.testclasses.app1;
+    public class DateUtil implements info.novatec.architecture.check.testclasses.core.fwk.common.util.Util{}
+
+This class is not a util stereotype.
+
+    package info.novatec.architecture.check.testclasses.app1;
+    public class DateUtility implements info.novatec.architecture.check.testclasses.core.fwk.common.util.Util{}
+
 
 #### postfix 
     <postfix name="Util" condition="sufficient" />
@@ -61,11 +91,6 @@ If a postfix is defined, a class of this stereotype must end with this postfix. 
     <package name="^([a-z]+[a-z0-9\.]*)\.data\.dto(\.[a-z][a-z0-9]*)*$" condition="necessary"/>
 The checked class must be in a package that starts with one of the applicationpackages and matches the regular expression. In the example above somewhere in the package name must be a "data.dto" and all other signs before and after "data.dto" are restricted to specific chars. 
 info.novatec.architecture.check.testclasses.app1.data.dto.test is a valid package name for a dto.
-
-#### interface
-    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util1" condition="necessary" />
-    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util2" condition="necessary" />
-The class must implement all of the defined interfaces. Because checkstyle is a source parser the interface must be part of the implements statement of the checked classes. Indirect implementation of a interface by its superclass or another interface leads to an error.
 
 #### annotation
     <annotation name="javax.ejb.Singleton" condition="necessary"/>
@@ -89,26 +114,10 @@ To solve this the following syntax can be used
     </baseclass>
 So the class must either extend from Pojo or from B.
 
-#### condition attribute
-Each of the above tags of a stereotype must have a condition, which can be sufficient or necessary.
-* sufficient - a sufficient condition determines if a class belongs to a stereotype. e.g. if a sufficient postfix Util is defined and a class has this postfix, the class belongs to the stereotype. If a class belongs to a stereotype all other conditions must be satisfied. There must be at minimum one sufficient condition for a stereotype, and one of them must be postfix or package.
-* necessary - a necessary condition does not determine if a class belongs to a stereotype. But if a class belongs to a stereotype all necessary conditions must be true.
-
-e.g. 
-    <stereotype id="util">
-        <postfix name="Util" condition="sufficient" />
-        <package name=".*" condition="necessary" />
-        <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util" ondition="necessary" />
-    </stereotype>
-This class is a util stereotype.
-
-    package info.novatec.architecture.check.testclasses.app1;
-    public class DateUtil implements info.novatec.architecture.check.testclasses.core.fwk.common.util.Util{}
-
-This class is not a util stereotype.
-
-    package info.novatec.architecture.check.testclasses.app1;
-    public class DateUtility implements info.novatec.architecture.check.testclasses.core.fwk.common.util.Util{}
+#### interface
+    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util1" condition="necessary" />
+    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util2" condition="necessary" />
+The class must implement all of the defined interfaces. Because checkstyle is a source parser the interface must be part of the implements statement of the checked classes. Indirect implementation of a interface by its superclass or another interface leads to an error.
 
 # checkstyle-stereotype-override.xml
 
