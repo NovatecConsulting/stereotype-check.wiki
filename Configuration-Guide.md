@@ -106,9 +106,11 @@ The class must be annotated with one of the given annotations either BusinessFun
 #### baseclass
     <baseclass name="info.novatec.architecture.check.testclasses.core.fwk.api.data.dto.Pojo" condition="necessary"/>
 The class must extend directly from the defined class. Because checkstyle is a source parser indirect extension does not work. It only works if a postfix with the sufficient condition is also defined for a stereotype and the direct superclass has the same postfix. When checking the superclass, this superclass must extends the baseclass.
-* APojo extends BPojo extends Pojo all checks are ok
-* APojo extends B extends Pojo fails for APojo
+* APojo extends BPojo extends Pojo -> all checks are ok
+* APojo extends B extends Pojo -> fails for APojo
+
 To solve this the following syntax can be used
+
     <baseclass condition="necessary">
         <baseclassname name="...Pojo"/>
         <baseclassname name="...B"/>
@@ -121,7 +123,7 @@ So the class must either extend from Pojo or from B.
 The class must implement all of the defined interfaces. Because checkstyle is a source parser the interface must be part of the implements statement of the checked classes. Indirect implementation of a interface by its superclass or another interface leads to an error.
 
 #### allowoverride
-The following tags can have the optional allowoverride tag, which is by default false. Setting this to true allowd a module to override this definition of the stereotype. The mechanism is described in the section [checkstyle-stereotype-override.xml](#checkstyle-stereotype-override.xml)
+The following tags can have the optional allowoverride tag, which is by default false. Setting this to true allows a module to override this definition of the stereotype. The mechanism is described in the section [checkstyle-stereotype-override.xml](#checkstyle-stereotype-override.xml)
 * annotation
 * annotationname
 * baseclass
@@ -132,10 +134,12 @@ The following tags can have the optional allowoverride tag, which is by default 
 # checkstyle-stereotype-override.xml
 Sometimes it is necessary to change the stereotypes and dependencies for a specific module of the software. 
 E.g.
-* An stereotype must implement a different interface than that defined by the central configuration file check-style-stereotype.xml.
-* For a stereotype is no postfix defined and but the classes of this stereotype have a deep inheritance hierarchy. In this case each class from which another class is extended have to be put in check-style-stereotype.xml.
+* An stereotype must implement a different interface than the one(s) defined by the central configuration file check-style-stereotype.xml.
+* A stereotype has no postfix but the classes of this stereotype have a deep inheritance hierarchy. In this case each class that acts as a superclass for another one has to be put in check-style-stereotype.xml.
 
-To avoid changing the central configuration file every time or defining module specific confitions, some of the conditions can be marked in the central configuration file with allowedoverride="true". Then a module specfic file can be defined: checkstyle-stereotype-override.xml (same name as the central file with "-override"-suffix). This file can be validated against another [XSD-Schema](../blob/master/stereotype.check.plugin/src/main/resources/checkstyle-stereotype-override.xsd). A complete example can be found [central](../blob/master/stereotype.check.plugin/src/test/resources/stereotype-allowoverride.xml) [module](../blob/master/stereotype.check.plugin/src/test/resources/stereotype-allowoverride-override.xml) 
+To avoid changing the central configuration file every time or defining module specific confitions, some of the conditions in the central configuration file can be marked with allowedoverride="true". A module specfic file is required afterwards: checkstyle-stereotype-override.xml (same name as the central file with "-override"-suffix). This file can be validated against another [XSD-Schema](../blob/master/stereotype.check.plugin/src/main/resources/checkstyle-stereotype-override.xsd). A complete example can be found in the repository: 
+* [central configuration](../blob/master/stereotype.check.plugin/src/test/resources/stereotype-allowoverride.xml)
+* [module configration](../blob/master/stereotype.check.plugin/src/test/resources/stereotype-allowoverride-override.xml) 
 
 #### dependency
 A dependency that is allowed in the central file can be disallowed in the module file. A dependency that is not allowed in the central file can not be allowed in the module file. If this would be allowed the module can override the architecture implicitly defined be the central file. But with the possibility to disallow a dependency the module can be more strict from an architectural view.
