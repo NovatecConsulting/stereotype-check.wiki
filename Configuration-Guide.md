@@ -21,7 +21,7 @@ The file-property references an additional configuration file containing the def
 The checkstyle-stereotype.xml is the central configuration file. If there are many modules that should to follow this configuration, version this file in a central repository and distribute it to the modules by your build tool.
 The content of this file can be validated against an [XSD-Schema](../blob/master/stereotype.check.plugin/src/main/resources/checkstyle-stereotype.xsd).
 
-A complete example can be found [here](../blob/master/stereotype.check.plugin/src/test/resources/stereotype.xml)
+A complete example can be found [here](../blob/master/stereotype.check.plugin.test/src/test/resources/stereotype.xml)
 ### applicationpackage 
     <applicationpackage name="info.novatec.architecture.check.testclasses"/>
 All classes of all packages that start with one of these applicationpackage are checked. All dependencies to classes that do not start with one of this names are ignored by the check. 
