@@ -64,20 +64,20 @@ Each stereotype has an id that can be referenced by the dependency tag. A stereo
 #### condition attribute
 Each of the above tags of a stereotype must have a condition-attribute, which can be sufficient or necessary.
 * sufficient - a sufficient condition determines if a class belongs to a stereotype. e.g. if a sufficient postfix Util is defined and a class has this postfix, the class belongs to the stereotype. If a class belongs to a stereotype all other conditions must be satisfied. There must be at minimum one sufficient condition for a stereotype, and one of them must be postfix or package.
-* necessary - a necessary condition does not determine if a class belongs to a stereotype. But if a class belongs to a stereotype all necessary (and sufficient) conditions must be true.
+* necessary - a necessary condition does not determine if a class belongs to a stereotype. But if a class belongs to a stereotype all necessary (and sufficient) conditions must be satisfied.
 
 e.g. 
     <stereotype id="util">
         <postfix name="Util" condition="sufficient" />
         <package name=".*" condition="necessary" />
-        <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util" ondition="necessary" />
+        <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util" condition="necessary" />
     </stereotype>
-This class is a util stereotype.
+This class is a util stereotype, as the class name ends with 'Util'. It also complies with the "any package" rule and the required interface to implement.
 
     package info.novatec.architecture.check.testclasses.app1;
     public class DateUtil implements info.novatec.architecture.check.testclasses.core.fwk.common.util.Util{}
 
-This class is not a util stereotype.
+This class is not a util stereotype, as the class does not end with 'Util' as a sufficient condition.
 
     package info.novatec.architecture.check.testclasses.app1;
     public class DateUtility implements info.novatec.architecture.check.testclasses.core.fwk.common.util.Util{}
