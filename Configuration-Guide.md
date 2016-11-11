@@ -39,11 +39,11 @@ Sometimes there are classes in an applicationpackage that should not be checked.
 ### dependency
     <dependency from="util" to="util" />
     <dependency from="util" to="dto" />
-The dependency tag is used to allow that a stereotype has a dependency (an import or a full-qualified-class-reference) to a class of another stereotype. In the exmaple above a utility class can have a dependency to another utility class and to a data transfer object. 
+The dependency tag is used to allow that a stereotype has a dependency (an import or a full-qualified-class-reference) to a class of another stereotype. In the example above a utility class can have a dependency to another utility class stereotype and to a data transfer object stereotype. 
 
-All dependencies that are not configured are implcitly not allowed. By default a stereotype can not have a dependency to a class of its own stereotype. This dependency must be specified explicitly. 
+All dependencies that are not configured are implicitly not allowed. By default a stereotype can not have a dependency to itself. This dependency must be specified explicitly. 
 
-There are no circular dependecies allowed. This is verified by the checker, when reading this file.
+For the configuration there are no circular dependecies allowed. This is verified by the checker, when reading this file.
 
 The values of the "from" and "to" attribute references the "id" attribute of a stereotype tag described below.
 
