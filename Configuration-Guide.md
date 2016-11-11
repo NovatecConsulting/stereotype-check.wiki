@@ -96,6 +96,7 @@ info.novatec.architecture.check.testclasses.app1.data.dto.test is a valid packag
     <annotation name="javax.ejb.Singleton" condition="necessary"/>
     <annotation name="javax.ejb.LocalBean" condition="necessary"/>
 The class must be annotated with all of the defined annotations. Annotations of superclasses/interfaces are ignored.
+
     <annotation condition="necessary">
         <annotationname name="info.novatec.architecture.check.testclasses.core.fwk.common.bl.bf.BusinessFunctionStereotype"/>
         <annotationname name="javax.ejb.LocalBean"/>
