@@ -182,10 +182,20 @@ In this case the annotation of the stereotype view is replaced by the module fil
 **OverrideMode**
 The default OverrideMode is that the module configuration replaces the central configuration. For interfaces and baseclasses the module configuration can define that the central configuration is extended.
 
+***central file***
+    <stereotype id="businessservice">
+        <postfix name="Bs" condition="sufficient" />
+        <annotation name="javax.ejb.Remote" condition="necessary" />
+        <interface name="info.novatec.architecture.check.testclasses.core.fwk.api.bl.bs.BusinessService" condition="sufficient" allowoverride="true" />
+        <package name="^([a-z]+[a-z0-9\.]*)\.shared(\.[a-z][a-z0-9]*)*\.bl\.bs(\.[a-z][a-z0-9]*)*$" condition="sufficient" />
+    </stereotype>
+
+***module file***
+
     <stereotype id="businessservice">
         <interface condition="sufficient" overridemode="extend">
-            <interfacename name="info.novatec.architecture.check.testclasses.core.fwk.api.bl.bs.ApiBusinessService1" />
+            <interfacename name="info.novatec.architecture.check.testclasses.core.fwk.api.bl.bs.ApiBusinessService" />
         </interface>
     </stereotype>
 
-todo
+With this configuration a business service can implement either BusinessService or ApiBusinessService.
