@@ -93,15 +93,17 @@ The checked class must be in a package that starts with one of the applicationpa
 info.novatec.architecture.check.testclasses.app1.data.dto.test is a valid package name for a dto.
 
 #### annotation
-    <annotation name="javax.ejb.Singleton" condition="necessary"/>
-    <annotation name="javax.ejb.LocalBean" condition="necessary"/>
-The class must be annotated with all of the defined annotations. Annotations of superclasses/interfaces are ignored.
-
     <annotation condition="necessary">
         <annotationname name="info.novatec.architecture.check.testclasses.core.fwk.common.bl.bf.BusinessFunctionStereotype"/>
         <annotationname name="javax.ejb.LocalBean"/>
     </annotation>
 The class must be annotated with one of the given annotations either BusinessFunctionStereotype or LocalBean.
+
+Maybe a combination of multiple Annotation define a stereotype.
+    <annotation name="javax.ejb.Singleton" condition="necessary"/>
+    <annotation name="javax.ejb.LocalBean" condition="necessary"/>
+The class must be annotated with all of the defined annotations. Annotations of superclasses/interfaces are ignored.
+
 
 #### baseclass
     <baseclass name="info.novatec.architecture.check.testclasses.core.fwk.api.data.dto.Pojo" condition="necessary"/>
@@ -118,9 +120,14 @@ To solve this the following syntax can be used
 So the class must either extend from Pojo or from B.
 
 #### interface
-    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util1" condition="necessary" />
-    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util2" condition="necessary" />
-The class must implement all of the defined interfaces. Because checkstyle is a source parser the interface must be part of the implements statement of the checked classes. Indirect implementation of a interface by its superclass or another interface leads to an error.
+    <interface name="info.novatec.architecture.check.testclasses.core.fwk.common.util.Util" condition="necessary" />
+The class must implement the interfaces Util1. Because checkstyle is a source parser the interface must be part of the implements statement of the checked classes. Indirect implementation of a interface by its superclass or another interface leads to an error.
+
+    <interface condition="necessary">
+        <interfacename name="...Util"/>
+        <interfacename name="...C"/>
+    </interface >
+So the class must either implement Util or C.
 
 #### allowoverride
 The following tags can have the optional allowoverride tag, which is by default false. Setting this to true allows a module to override this definition of the stereotype. The mechanism is described in the section [checkstyle-stereotype-override.xml](#checkstyle-stereotype-override.xml)
