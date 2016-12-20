@@ -177,4 +177,15 @@ For each condition of a stereotype that can be overriden in the module file, the
         </annotation>
     </stereotype>
 
-In this case the annotation of the stereotype view can be overriden by the module file.
+In this case the annotation of the stereotype view is replaced by the module file.
+
+**OverrideMode**
+The default OverrideMode is that the module configuration replaces the central configuration. For interfaces and baseclasses the module configuration can define that the central configuration is extended.
+
+    <stereotype id="businessservice">
+        <interface condition="sufficient" overridemode="extend">
+            <interfacename name="info.novatec.architecture.check.testclasses.core.fwk.api.bl.bs.ApiBusinessService1" />
+        </interface>
+    </stereotype>
+
+todo
