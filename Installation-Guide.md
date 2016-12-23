@@ -21,11 +21,18 @@ Add this to your maven pom.xml
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-checkstyle-plugin</artifactId>
       <version>2.10</version>
-      <configuration>
-        <configLocation>checkstyle.xml</configLocation>
-        <failsOnError>true</failsOnError>
-        <consoleOutput>true</consoleOutput>
-      </configuration>
+      <executions>
+        <execution>
+          <id>validate</id>
+            <configuration>
+              <configLocation>checkstyle.xml</configLocation>
+              <consoleOutput>true</consoleOutput>
+            </configuration>
+            <goals>
+              <goal>check</goal>
+            </goals>
+        </execution>
+      </executions>
       <dependencies>
         <dependency>
           <groupId>com.puppycrawl.tools</groupId>
