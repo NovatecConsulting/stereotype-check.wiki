@@ -1,7 +1,9 @@
-Requirements
-Java 6 as JDK for Version 2.0.0
+# Version 2.0.0
+## Requirements
+* Java 6 as JDK
+* Checkstyle Version 6.5
 
-# Eclipse
+## Eclipse
 In order to get the stereotype checker plugin running in eclipse, an appropriate checkstyle plugin version has to be installed.
 * Therefore download the correct update-site from [Sourceforge](https://sourceforge.net/projects/eclipse-cs/files/Eclipse%20Checkstyle%20Plug-in/)
     * For Version 2.0.0 of the stereotype checker you should use the version 6.5.0 of checkstyle plugin.
@@ -10,7 +12,7 @@ In order to get the stereotype checker plugin running in eclipse, an appropriate
 
 See [Configuration Guide](Configuration Guide) how to configure checkstyle.xml and the stereotype checker
 
-# Maven
+## Maven
 Add this to your maven pom.xml
 ```    
 <build>
