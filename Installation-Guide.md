@@ -5,6 +5,8 @@ In order to get the stereotype checker plugin running in eclipse, an appropriate
 * Add the update site for the stereotype checker. 
     * "Help -> Install new Software -> Add" : http://www.novatec-gmbh.de/updatesite/ita/stereotype-check/
 
+See [Configuration Guide](Configuration Guide) how to configure checkstyle.xml and the stereotype checker
+
 # Maven
 Add this to your maven pom.xml
 ```    
@@ -37,4 +39,4 @@ Add this to your maven pom.xml
   </plugins>
 </reporting>
 ```
-Create a checkstyle.xml containing
+See [Configuration Guide](Configuration Guide) how to configure checkstyle.xml and the stereotype checker
