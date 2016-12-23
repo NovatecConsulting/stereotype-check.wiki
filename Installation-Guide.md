@@ -1,3 +1,6 @@
+Requirements
+Java 6 as JDK for Version 2.0.0
+
 # Eclipse
 In order to get the stereotype checker plugin running in eclipse, an appropriate checkstyle plugin version has to be installed.
 * Therefore download the correct update-site from [Sourceforge](https://sourceforge.net/projects/eclipse-cs/files/Eclipse%20Checkstyle%20Plug-in/)
@@ -15,8 +18,16 @@ Add this to your maven pom.xml
     <plugin>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-checkstyle-plugin</artifactId>
-      <version>2.17</version>
+      <version>2.10</version>
+      <configuration>
+        <configLocation>checkstyle.xml</configLocation>
+      </configuration>
       <dependencies>
+        <dependency>
+          <groupId>com.puppycrawl.tools</groupId>
+          <artifactId>checkstyle</artifactId>
+          <version>6.5</version>
+        </dependency>
         <dependency>
           <groupId>info.novatec.ita</groupId>
           <artifactId>stereotype.check.plugin</artifactId>
@@ -31,9 +42,9 @@ Add this to your maven pom.xml
     <plugin>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-checkstyle-plugin</artifactId>
-      <version>2.17</version>
+      <version>2.10</version>
       <configuration>
-      <configLocation>checkstyle.xml</configLocation>
+        <configLocation>checkstyle.xml</configLocation>
       </configuration>
     </plugin>
   </plugins>
