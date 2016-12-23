@@ -27,3 +27,4 @@ In an application that has many modules with the same layer structure, there sho
 With the stereotype check you can have one central configuration file for all modules. If there is the need to adapt the configuration module-specific, the module can define an override configuration file.
 
 # [Configuration Guide](Configuration Guide)
+# [Installation Guide](Installation Guide)
