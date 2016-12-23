@@ -1,5 +1,27 @@
 # Eclipse
 In order to get the stereotype checker plugin running in eclipse, an appropriate checkstyle plugin version has to be installed.
+* Therefore download the correct update-site from [Sourceforge](https://sourceforge.net/projects/eclipse-cs/files/Eclipse%20Checkstyle%20Plug-in/)
+    * For Version 2.0.0 of the stereotype checker you should use the version 6.5.0 of checkstyle plugin.
+* Add the update site for the stereotype checker. 
+    * "Help -> Install new Software -> Add" : http://www.novatec-gmbh.de/updatesite/ita/stereotype-check/
 
-    Therefore download the correct update-site from [Sourceforge](https://sourceforge.net/projects/eclipse-cs/files/Eclipse%20Checkstyle%20Plug-in/)
-    Add the local update site. "Help -> Install new Software -> Add" 
+# Maven
+Add this to your maven pom.xml
+```    
+<build>
+  <plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-checkstyle-plugin</artifactId>
+      <version>2.17</version>
+      <dependencies>
+        <dependency>
+          <groupId>info.novatec.ita</groupId>
+          <artifactId>stereotype.check.plugin</artifactId>
+          <version>2.0.0</version>
+        </dependency>
+      </dependencies>
+    </plugin>
+  </plugins>
+</build>
+```
