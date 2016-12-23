@@ -23,6 +23,8 @@ Add this to your maven pom.xml
       <version>2.10</version>
       <configuration>
         <configLocation>checkstyle.xml</configLocation>
+        <failsOnError>true</failsOnError>
+        <consoleOutput>true</consoleOutput>
       </configuration>
       <dependencies>
         <dependency>
@@ -39,17 +41,5 @@ Add this to your maven pom.xml
     </plugin>
   </plugins>
 </build>
-<reporting>
-  <plugins>
-    <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-checkstyle-plugin</artifactId>
-      <version>2.10</version>
-      <configuration>
-        <configLocation>checkstyle.xml</configLocation>
-      </configuration>
-    </plugin>
-  </plugins>
-</reporting>
 ```
 See [Configuration Guide](Configuration Guide) how to configure checkstyle.xml and the stereotype checker
