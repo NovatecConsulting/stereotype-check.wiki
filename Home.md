@@ -1,5 +1,5 @@
-# If you don't check your architecture it doesn't exist in reality.
-The architecture is a contract between developers (including the architect if one exists) of a project on how to structure a software. In a classical architecture there are many layers (e.g. UI, business, persistence) and the architecture defines which layer is allowed to talk to another layer. If you don't check this automatically, often this contract is not followed due to the reason that the developer does not get a fast or even any feedback that some changes break the contract.
+# If you don't check your architecture it doesn't really exist.
+The architecture is a contract between developers (including the architect if one exists) of a project on how to structure a software. In a classical architecture there are many layers (e.g. UI, business, persistence) and the architecture defines which layer is allowed to talk to another layer. If you don't check this automatically, often this contract is not followed due to the reason that the developer does not get a fast or even any feedback that some changes break the contract. To get such feedback fast we developed a tool called stereotype check.
 
 # How does the stereotype check help following the contract?
 In a layered architecture often there are some classes that implement a special behavior like transformer, controllers or business functions. They are called stereotypes. Stereotypes belong to a specific layer. Stereotypes are defined by a combination of:
@@ -9,7 +9,7 @@ In a layered architecture often there are some classes that implement a special 
 * Class extended by the class
 * Annotations the class has
 
-**The stereotype check tests if a class conforms to a configured stereotype and checks if the class has a dependency to an other stereotype class that is not allowed.**
+**The stereotype check tests if a class conforms to a configured stereotype and checks if the class has a dependency to another stereotype class that is not allowed.**
 
 # What is the need of stereotype check?
 
