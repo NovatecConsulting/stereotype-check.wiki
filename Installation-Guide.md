@@ -1,4 +1,4 @@
-# Version 2.0.0
+# Version 2.0.x
 ## Requirements
 * Java 6 as JDK (Java 7 and 8 will not work with Version 2.0.0) 
 * Checkstyle Version 6.5
