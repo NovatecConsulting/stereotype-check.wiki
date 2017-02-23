@@ -145,8 +145,8 @@ E.g.
 * A stereotype has no postfix but the classes of this stereotype have a deep inheritance hierarchy. In this case each class that acts as a superclass for another one has to be put in check-style-stereotype.xml.
 
 To avoid changing the central configuration file every time or defining module specific confitions, some of the conditions in the central configuration file can be marked with allowedoverride="true". A module specfic file is required afterwards: checkstyle-stereotype-override.xml (same name as the central file with "-override"-suffix). This file can be validated against another [XSD-Schema](../blob/master/stereotype.check.plugin/src/main/resources/checkstyle-stereotype-override.xsd). A complete example can be found in the repository: 
-* [central configuration](../blob/master/stereotype.check.plugin/src/test/resources/stereotype-allowoverride.xml)
-* [module configration](../blob/master/stereotype.check.plugin/src/test/resources/stereotype-allowoverride-override.xml) 
+* [central configuration](../blob/master/stereotype.check.plugin.test/src/test/resources/stereotype-allowoverride.xml)
+* [module configration](../blob/master/stereotype.check.plugin.test/src/test/resources/stereotype-allowoverride-override.xml) 
 
 #### dependency
 A dependency that is allowed in the central file can be disallowed in the module file. A dependency that is not allowed in the central file can not be allowed in the module file. If this would be allowed the module can override the architecture implicitly defined be the central file. But with the possibility to disallow a dependency the module can be more strict from an architectural view.
