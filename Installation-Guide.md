@@ -8,7 +8,7 @@ In order to get the stereotype checker plugin running in eclipse, an appropriate
 * Download the correct update-site for the eclipse checkstyle plugin from [Sourceforge](https://sourceforge.net/projects/eclipse-cs/files/Eclipse%20Checkstyle%20Plug-in/)
     * For Version 2.0.5 of the stereotype checker you should use the version 6.5.0 of checkstyle plugin.
 * Add the update site for the stereotype checker and install it. 
-    * "Help -> Install new Software -> Add" : http://www.novatec-gmbh.de/updatesite/ita/stereotype-check/
+    * "Help -> Install new Software -> Add" : http://updatesite.novatec-gmbh.de/updatesite/ita/stereotype-check/
 
 See [Configuration Guide](Configuration Guide) how to configure checkstyle.xml and the stereotype checker
 
